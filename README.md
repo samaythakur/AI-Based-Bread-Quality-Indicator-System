@@ -1,5 +1,16 @@
 # AI-Based-Bread-Quality-Indicator-System
 
+<!-- demo -->
+# Demo
+
+[![Web dashboard marking a slice of bread as spoiled](images/demo.gif)](https://samaythakur.vercel.app/media/bread_video.mp4)
+
+*The web dashboard marking bread as spoiled. [Watch the video](https://samaythakur.vercel.app/media/bread_video.mp4). More clips are in the [Demonstration](Demonstration) folder.*
+
+![The full setup on the test board: ESP32-CAM, gas sensor, light and buzzer](images/setup.jpg)
+
+*The full setup. Read the [report](Report%20%26%20PPT/Report.pdf).*
+
 # Project Overview
 - Developed an AI-Based Bread Quality Indicator System for real-time bread spoilage detection using ESP32-CAM and MQ-135 gas sensor.
 - Implemented gas-based spoilage detection by monitoring ammonia, carbon dioxide, and volatile organic compounds released during bread decomposition.
