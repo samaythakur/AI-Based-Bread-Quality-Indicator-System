@@ -15,11 +15,11 @@
 3. [Understand the project](#understand-the-project)
 4. [How it works](#how-it-works)
 5. [Decisions and results](#decisions-and-results)
-6. [Study guide](#study-guide)
+6. [Terms and takeaways](#terms-and-takeaways)
 7. [Run it yourself](#run-it-yourself)
 8. [What is in this repository](#what-is-in-this-repository)
 
-**Short on time?** Read [At a glance](#at-a-glance). **Studying it?** Go in order, then answer the questions in the [Study guide](#study-guide) without looking.
+**Short on time?** Read [At a glance](#at-a-glance). New words are explained in [Terms and takeaways](#terms-and-takeaways).
 
 ## At a glance
 
@@ -136,7 +136,7 @@ The prototype ran in real time and raised alerts on spoiled samples. The demo vi
 
 The image side was taken further in SmartQC, with measured results.
 
-## Study guide
+## Terms and takeaways
 
 ### Words to know
 
@@ -154,45 +154,6 @@ The image side was taken further in SmartQC, with measured results.
 - Two simple signals can cover each other’s weak spots.
 - Put each job where it fits. The small board senses and alerts, and the laptop runs the heavy model.
 - A demo shows that something can work. Only measurement shows how often.
-
-### Test yourself
-
-Answer out loud first, then open the answer.
-
-<details>
-<summary><b>What if the two signals disagree?</b></summary>
-
-The dashboard marks it spoiled. The buzzer sounds only for gas, which is something I would change.
-
-</details>
-
-<details>
-<summary><b>Why doesn’t the AI run on the ESP32-CAM?</b></summary>
-
-The board has too little memory for this model, so it sends photos to a laptop over Wi-Fi.
-
-</details>
-
-<details>
-<summary><b>What happens if the Wi-Fi drops?</b></summary>
-
-The gas sensor, light and buzzer keep working on the board. Only the image check stops.
-
-</details>
-
-<details>
-<summary><b>How accurate is it?</b></summary>
-
-We didn’t measure the full system, so I can’t give an honest number.
-
-</details>
-
-<details>
-<summary><b>What would you improve first?</b></summary>
-
-Test it on a fixed set of fresh and spoiled samples, and count both misses and false alarms.
-
-</details>
 
 ## Run it yourself
 
