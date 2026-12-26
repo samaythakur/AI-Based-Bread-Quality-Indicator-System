@@ -9,8 +9,8 @@
 #include "img_converters.h"
 
 // WiFi credentials 
-const char* ssid     = "Vinod";
-const char* password = "Vinod@1234";
+const char* ssid     = "YOUR_WIFI_NAME";
+const char* password = "YOUR_WIFI_PASSWORD";
 
 //  Python Flask server 
 const char* LAPTOP_IP   = "10.253.170.18";  
