@@ -24,15 +24,15 @@ This is a small, low-cost device that warns when bread is going bad. A gas senso
 
 ## The project, start to end
 
-**1. The problem**
+### 1. The problem
 
 Bread can begin to spoil before it is visible. We wanted to build a small, low-cost device that gives a warning. I worked in a team of four. I shared the wiring, trained the image model, made the web page and wrote the report.
 
-**2. The basic idea**
+### 2. The basic idea
 
 Spoiling food releases gases, and mold later becomes visible. These are two different signs. A gas sensor can detect the first, and a camera can detect the second, so using both covers more cases than using only one.
 
-**3. What we chose, and why**
+### 3. What we chose, and why
 
 Each task was placed where it fits best.
 
@@ -40,26 +40,26 @@ Each task was placed where it fits best.
 - **Image model on a laptop:** The small board does not have enough memory to run it.
 - **Either sign means spoiled:** Missing spoiled food is worse than a false alarm.
 
-**4. How it works**
+### 4. How it works
 
 The ESP32-CAM board checks the MQ-135 gas sensor and is programmed to switch on a red light and a buzzer when gas is detected. Every five seconds, it also sends a photo to the laptop, where the model labels it as fresh or moldy. A web page asks the board for both results every two seconds and shows the final decision.
 
-**5. How the model was trained**
+### 5. How the model was trained
 
 I used MobileNetV2, a model that already recognizes general shapes and textures, and trained only a small new part on bread photos. Training stopped after 12 rounds, when the result no longer improved.
 
-- **About 93%:** was the best accuracy on validation photos, read from the training graph.
-- **0.25, not 0.5:** is the mold limit. It catches more mold but accepts more false alarms.
+- **About 93%** was the best accuracy on validation photos, read from the training graph.
+- **0.25, not 0.5** is the mold limit. It catches more mold but accepts more false alarms.
 
-**6. A problem we solved**
+### 6. A problem we solved
 
 In one test, the model labeled the bread as moldy, but the event log still ended with “FRESH”. The board was resetting the final result whenever the gas sensor was normal. The web page now makes the final decision from both signals, and the log in the later demo ends with “SPOILED”.
 
-**7. The result**
+### 7. The result
 
 In the recorded demos, the model labeled the test slice as moldy and the web page showed “SPOILED”. The gas sensor reported “FRESH” in those clips. We did not measure how often the whole system is right.
 
-**8. What can go wrong**
+### 8. What can go wrong
 
 The device has four known weak points.
 
@@ -68,18 +68,18 @@ The device has four known weak points.
 - **A slow buzzer:** The code waits about four seconds after the red light before the buzzer starts.
 - **Other smells:** They can cause a false alarm.
 
-**9. What I would do next**
+### 9. What I would do next
 
 I would first test the gas alarm on its own with a known gas source. I would then connect the camera result to the buzzer, and count the mistakes on a fixed set of fresh and spoiled samples. I developed the image side further in SmartQC.
 
-**10. What I learned**
+### 10. What I learned
 
 Each part of a system should be tested separately. If one part works, it can hide that another has not been proven.
 
 ## In one picture
 
 ```mermaid
-flowchart TD
+flowchart LR
     S0["<b>Sense</b><br/>The MQ-135 checks for spoilage gases"]
     S1["<b>Capture</b><br/>The ESP32-CAM takes a photo every 5 seconds"]
     S2["<b>Classify</b><br/>A laptop labels it fresh or moldy"]
@@ -110,7 +110,7 @@ The mold limit is 0.25 instead of 0.5, so the system leans toward catching mold 
 </details>
 
 <details>
-<summary><b>Image model, in numbers</b></summary>
+<summary><b>Image model numbers</b></summary>
 
 | Setting | Value |
 |---|---|
