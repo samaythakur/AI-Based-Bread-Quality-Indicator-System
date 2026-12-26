@@ -1,5 +1,14 @@
 # AI-Based-Bread-Quality-Indicator-System
 
+<!-- summary -->
+# Summary
+
+- **Problem:** A camera sees mold only once it is visible. A gas sensor can react to spoilage but can't see it.
+- **What I did:** In a team of four, I shared the wiring, trained the image model, made the web page and wrote the report.
+- **Result:** A working prototype that raises a light, a buzzer and a web alert.
+- **Limit:** We did not measure how often the whole system is right.
+- **Tools:** ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask
+
 <!-- demo -->
 # Demo
 
