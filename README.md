@@ -1,33 +1,12 @@
 # AI-Based Bread Quality Indicator System
 
-**A gas sensor and a small camera that work together to catch spoiled bread and raise an alert.**
+A small, low-cost device that warns you when bread is going bad. A gas sensor smells for spoilage and a camera looks for mold. It worked as a prototype with a light, a buzzer and a web page, but we did not measure how often it is right.
 
 [Report](Report%20%26%20PPT/Report.pdf) | [Slides](Report%20%26%20PPT/PPT.pptx) | [Video](https://samaythakur.vercel.app/media/bread_video.mp4) | [Project page](https://samaythakur.vercel.app/#bread-quality-indicator)
 
-| Made for | When | Team |
-|---|---|---|
-| Mini project, sixth semester | June 2026 | 4 students |
-
-## Contents
-
-1. [At a glance](#at-a-glance)
-2. [See it work](#see-it-work)
-3. [Understand the project](#understand-the-project)
-4. [How it works](#how-it-works)
-5. [Decisions and results](#decisions-and-results)
-6. [Terms and takeaways](#terms-and-takeaways)
-7. [Run it yourself](#run-it-yourself)
-8. [What is in this repository](#what-is-in-this-repository)
-
-**Short on time?** Read [At a glance](#at-a-glance). New words are explained in [Terms and takeaways](#terms-and-takeaways).
-
-## At a glance
-
-- **Problem:** A camera sees mold only once it is visible. A gas sensor can react to spoilage but can’t see it.
-- **What I did:** In a team of four, I shared the wiring, trained the image model, made the web page and wrote the report.
-- **Result:** A working prototype that raises a light, a buzzer and a web alert.
-- **Limit:** We did not measure how often the whole system is right.
-- **Tools:** ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask
+| Made for | When | Team | Tools |
+|---|---|---|---|
+| Mini project, sixth semester | June 2026 | 4 students | ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask |
 
 ## See it work
 
@@ -39,23 +18,36 @@
 
 *The full setup on the test board.*
 
-## Understand the project
+## The project, start to end
 
-### In simple words
+**1. The problem**<br>
+A camera sees mold only once it is visible. A gas sensor can react to spoilage but can’t see it. So we used both.
 
-Bread can start going bad before you can see it. We wanted a small, low-cost device that warns you.
+**2. My part**<br>
+In a team of four, I shared the wiring, trained the image model, made the web page and wrote the report.
 
-We used two “senses”. A gas sensor smells for gases that come from spoiling food. A small camera looks for mold, and a program on a laptop decides if the bread looks fresh.
+**3. The gas side**<br>
+An MQ-135 sensor is connected to a small ESP32-CAM board. If it detects gas, the board switches on a red light and a buzzer by itself.
 
-If the gas sensor finds a problem, a red light and buzzer switch on. The web page shows both results and says “spoiled” if either one does. It worked as a prototype. We did not measure how often it is right. SmartQC, which I built later, measures the image side.
+**4. The camera side**<br>
+Every 5 seconds the board sends a photo to a laptop over Wi-Fi. The model on the laptop says fresh or moldy. The board is too small to run that model.
 
-### Problem
+**5. The decision**<br>
+The web page shows both results and says “spoiled” if either one does. Missing bad food is worse than a false alarm.
 
-A camera sees mold only once it is visible. A gas sensor can react to spoilage but can’t see it. Using both covers more cases than either one alone.
+**6. The result**<br>
+The prototype ran in real time and raised alerts on spoiled samples in our demos.
 
-## How it works
+**7. What is missing**<br>
+We never measured its accuracy. Also, the buzzer reacts only to gas, not to mold seen by the camera.
 
-### From sensing to alert
+**8. What I did next**<br>
+I built SmartQC, which takes the image side further and measures it. For this device, I would test a fixed set of fresh and spoiled samples and count the mistakes.
+
+**9. What I learned**<br>
+A demo shows that something can work. Only measuring shows how often.
+
+## In one picture
 
 ```mermaid
 flowchart TD
@@ -67,14 +59,12 @@ flowchart TD
     S0 --> S1 --> S2 --> S3 --> S4
 ```
 
-### How we built it
+## More details
 
-- Hardware: ESP32-CAM, MQ-135 gas sensor, green and red LEDs, a buzzer and a breadboard power module.
-- Image model: MobileNetV2 with frozen layers and a small new classifier, trained on 128 × 128 photos.
-- Server: a Flask app on a laptop receives each photo over Wi-Fi and returns the result.
-- Dashboard: a web page shows the live camera, both signals and the final decision.
+Click a line to open it.
 
-### Step by step
+<details>
+<summary><b>Step by step</b></summary>
 
 | Step | What happens |
 |---|---|
@@ -87,6 +77,33 @@ flowchart TD
 | **7. Dashboard** | The web page asks the board for both results every 2 seconds and shows live video |
 
 The mold limit is 0.25 instead of 0.5, so the system leans toward catching mold and accepts more false alarms.
+
+</details>
+
+<details>
+<summary><b>Decisions and trade-offs</b></summary>
+
+| Decision | Why |
+|---|---|
+| **Dashboard says spoiled if either signal does** | Missing spoiled food is worse than a false alarm |
+| **Run the image model on a laptop** | The ESP32-CAM is too small for this model |
+| **Keep the gas check on the board** | It still works if the laptop can’t be reached |
+
+</details>
+
+<details>
+<summary><b>Limits</b></summary>
+
+- Overall accuracy was not measured, only shown in demos.
+- The light and buzzer respond to the gas sensor only. Mold seen by the camera shows on the dashboard but doesn’t sound the buzzer.
+- While the board waits for the laptop’s answer, it can’t check the gas sensor.
+- The gas sensor gives a yes or no signal, so it can’t show how spoiled the bread is.
+- Image results depend on lighting and camera position.
+
+</details>
+
+<details>
+<summary><b>Connections and training settings</b></summary>
 
 ### Connections on the ESP32-CAM
 
@@ -106,39 +123,10 @@ The mold limit is 0.25 instead of 0.5, so the system leans toward catching mold 
 | **Batch size** | 16 |
 | **Epochs** | Up to 15 |
 
-## Decisions and results
+</details>
 
-### Decisions and trade-offs
-
-| Decision | Why |
-|---|---|
-| **Dashboard says spoiled if either signal does** | Missing spoiled food is worse than a false alarm |
-| **Run the image model on a laptop** | The ESP32-CAM is too small for this model |
-| **Keep the gas check on the board** | It still works if the laptop can’t be reached |
-
-### Results
-
-The prototype ran in real time and raised alerts on spoiled samples. The demo videos show the camera, the web page and the alerts working together.
-
-### Limits
-
-- Overall accuracy was not measured, only shown in demos.
-- The light and buzzer respond to the gas sensor only. Mold seen by the camera shows on the dashboard but doesn’t sound the buzzer.
-- While the board waits for the laptop’s answer, it can’t check the gas sensor.
-- The gas sensor gives a yes or no signal, so it can’t show how spoiled the bread is.
-- Image results depend on lighting and camera position.
-
-### What I would do next
-
-- Test the full system on a fixed set of fresh and spoiled samples, and count false alarms.
-- Connect the image result to the light and buzzer too.
-- Use the sensor’s analog reading and calibrate it for the room.
-
-The image side was taken further in SmartQC, with measured results.
-
-## Terms and takeaways
-
-### Words to know
+<details>
+<summary><b>Terms used</b></summary>
 
 | Term | Plain meaning |
 |---|---|
@@ -149,11 +137,27 @@ The image side was taken further in SmartQC, with measured results.
 | **Frozen layers** | Parts of a pretrained model that are left unchanged during training |
 | **GPIO** | General-purpose input/output: pins that read or switch things |
 
-### What I learned
+</details>
 
-- Two simple signals can cover each other’s weak spots.
-- Put each job where it fits. The small board senses and alerts, and the laptop runs the heavy model.
-- A demo shows that something can work. Only measurement shows how often.
+<details>
+<summary><b>Questions you might have</b></summary>
+
+**What if the two signals disagree?**<br>
+The dashboard marks it spoiled. The buzzer sounds only for gas, which is something I would change.
+
+**Why doesn’t the AI run on the ESP32-CAM?**<br>
+The board has too little memory for this model, so it sends photos to a laptop over Wi-Fi.
+
+**What happens if the Wi-Fi drops?**<br>
+The gas sensor, light and buzzer keep working on the board. Only the image check stops.
+
+**How accurate is it?**<br>
+We didn’t measure the full system, so I can’t give an honest number.
+
+**What would you improve first?**<br>
+Test it on a fixed set of fresh and spoiled samples, and count both misses and false alarms.
+
+</details>
 
 ## Run it yourself
 
