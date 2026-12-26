@@ -200,7 +200,7 @@ You need the hardware above, the Arduino IDE with ESP32 board support, and Pytho
 | [ESP32_CAM_Code.ino](Software%20Implementation/ESP32_CAM_Code/ESP32_CAM_Code.ino) | Code for the board |
 | [Bread Web App Code.html](Software%20Implementation/Bread%20Web%20App%20Code.html) | The dashboard |
 | [Hardware Implementation](Hardware%20Implementation) | Photos of each part and the wiring |
-| [Demonstration](Demonstration) | More demo videos |
+| [Demonstration](Demonstration) | Five short demo videos, in order |
 | [Dataset](Dataset-Fresh%20%26%20Mold%20Bread%20Images) | Photos of fresh and moldy bread |
 | [Report](Report%20%26%20PPT/Report.pdf) | Design, wiring and code |
 
