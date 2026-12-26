@@ -22,48 +22,43 @@ A small, low-cost device that warns you when bread is going bad. A gas sensor sm
 
 **1. The problem**
 
-- Bread can start to spoil before you can see it.
-- We wanted a small, low-cost device that gives a warning.
-- I worked in a team of four. I shared the wiring, trained the image model, made the web page and wrote the report.
+Bread can begin to spoil before it is visible. We wanted to build a small, low-cost device that gives a warning. I worked in a team of four. I shared the wiring, trained the image model, made the web page and wrote the report.
 
 **2. The basic idea**
 
-- Spoiling food gives off gases, and later mold becomes visible.
-- These are two different signs. A gas sensor can catch one, and a camera can catch the other.
-- So using both covers more cases than using one.
+Spoiling food releases gases, and mold later becomes visible. These are two different signs. A gas sensor can detect the first, and a camera can detect the second, so using both covers more cases than using only one.
 
 **3. What we chose, and why**
 
-- An MQ-135 gas sensor and an ESP32-CAM, because they are small and low-cost.
-- The gas check runs on the board, so the alarm works even without Wi-Fi.
-- The image model runs on a laptop, because the board has too little memory for it.
+Each task was placed where it fits best.
+
+- **Gas check on the board:** The alarm works even without Wi-Fi.
+- **Image model on a laptop:** The small board does not have enough memory to run it.
+- **Either sign means spoiled:** Missing spoiled food is worse than a false alarm.
 
 **4. How it works**
 
-- The board reads the gas sensor. If it finds gas, the red light and buzzer switch on.
-- Every 5 seconds, it sends a photo to the laptop, and the model says fresh or moldy.
-- The web page says “spoiled” if either one finds a problem, because missing bad food is worse than a false alarm.
+The ESP32-CAM board reads the MQ-135 gas sensor and switches on a red light and a buzzer when gas is detected. Every five seconds, it also sends a photo to the laptop, where the model labels it as fresh or moldy. A web page shows both results and the final decision.
 
 **5. The result**
 
-- It worked as a prototype in real time and raised alerts on spoiled samples in our demos.
-- We did not measure its accuracy, so I can’t give a number.
+The prototype worked in real time and raised alerts on spoiled samples during our demonstrations. We did not measure its accuracy, so I cannot state a number.
 
-**6. Where it can fail**
+**6. What can go wrong**
 
-- Other smells in the room can cause a false alarm.
-- If the camera finds mold but there is no gas, the buzzer stays silent. Only the web page shows it.
-- If the Wi-Fi drops, the image check stops, but the gas alarm still works.
+The device has three known weak points.
+
+- **Other smells:** They can cause a false alarm.
+- **Mold without gas:** It appears on the web page, but the buzzer stays silent.
+- **Lost Wi-Fi:** The image check stops, but the gas alarm continues to work.
 
 **7. What I would do next**
 
-- Test a fixed set of fresh and spoiled samples, and count the mistakes.
-- Connect the camera result to the buzzer, and calibrate the gas sensor for the room.
-- I took the image side further in SmartQC, where I measured the results.
+I would test the device on a fixed set of fresh and spoiled samples and count the mistakes. I would also connect the camera result to the buzzer. I developed the image side further in SmartQC, where the results are measured.
 
 **8. What I learned**
 
-- A demo shows that something can work. Only measuring shows how often.
+A demonstration shows that something can work. Only measurement shows how often it does.
 
 ## In one picture
 
