@@ -76,17 +76,15 @@ I would first test the gas alarm on its own with a known gas source. I would the
 
 Each part of a system should be tested separately. If one part works, it can hide that another has not been proven.
 
-## In one picture
+## The steps at a glance
 
-```mermaid
-flowchart LR
-    S0["<b>Sense</b><br/>The MQ-135 checks for spoilage gases"]
-    S1["<b>Capture</b><br/>The ESP32-CAM takes a photo every 5 seconds"]
-    S2["<b>Classify</b><br/>A laptop labels it fresh or moldy"]
-    S3["<b>Decide</b><br/>The dashboard says spoiled if either signal does"]
-    S4["<b>Alert</b><br/>Gas triggers the red LED and buzzer. Both signals show on the dashboard"]
-    S0 --> S1 --> S2 --> S3 --> S4
-```
+| Step | What happens |
+|---|---|
+| **1. Sense** | The MQ-135 checks for spoilage gases |
+| **2. Capture** | The ESP32-CAM takes a photo every 5 seconds |
+| **3. Classify** | A laptop labels it fresh or moldy |
+| **4. Decide** | The dashboard says spoiled if either signal does |
+| **5. Alert** | Gas triggers the red LED and buzzer. Both signals show on the dashboard |
 
 ## More details
 
