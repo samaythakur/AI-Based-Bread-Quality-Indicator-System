@@ -22,7 +22,7 @@ This is a small, low-cost device that warns when bread is going bad. A gas senso
 
 *Training graph for the image model. The best validation accuracy is about 93%.*
 
-## The project, start to end
+## Project walkthrough
 
 ### 1. The problem
 
