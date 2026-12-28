@@ -6,7 +6,7 @@ This is a small, low-cost device that warns when bread is going bad. A gas senso
 
 | Made for | When | Team | Tools |
 |---|---|---|---|
-| Mini project, sixth semester | June 2026 | 4 students | ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask |
+| Mini project, sixth semester | February – June 2026 | 4 students | ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask |
 
 ## See it work
 
