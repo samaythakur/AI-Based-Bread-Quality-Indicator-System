@@ -1,6 +1,6 @@
 # AI-Based Bread Quality Indicator System
 
-This is a small, low-cost device that warns when bread is going bad. A gas sensor checks for spoilage gases, and a camera looks for mold. In our demos, the image model labeled the test slice as moldy and the web page raised the alert. The image model reached about 93% in validation, but we did not measure the whole system.
+This low-cost embedded system combines a gas sensor with a camera-based image model. It detects bread spoilage and raises an alert on a web page. The image model reached about 93% accuracy in validation, and the accuracy of the complete system has not yet been measured.
 
 [Report](Report%20%26%20PPT/Report.pdf) | [Slides](Report%20%26%20PPT/PPT.pptx) | [Video](https://samaythakur.vercel.app/media/bread_video.mp4) | [Project page](https://samaythakur.vercel.app/#bread-quality-indicator)
 
@@ -8,7 +8,7 @@ This is a small, low-cost device that warns when bread is going bad. A gas senso
 |---|---|---|---|
 | Mini project, sixth semester | February – June 2026 | 4 students | ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask |
 
-## See it work
+## Demonstration
 
 [![Web dashboard marking a slice of bread as spoiled](images/demo.gif)](https://samaythakur.vercel.app/media/bread_video.mp4)
 
@@ -22,73 +22,49 @@ This is a small, low-cost device that warns when bread is going bad. A gas senso
 
 *Training graph for the image model. The best validation accuracy is about 93%.*
 
-## Project walkthrough
+## Introduction
 
-### 1. The problem
+Bread can begin to spoil before any change can be seen. The aim was to build a small, low-cost device that gives a warning both at an early stage, when the bread still looks normal, and at a later stage, when mold is visible.
 
-Bread can begin to spoil before it is visible. We wanted to build a small, low-cost device that gives a warning. I worked in a team of four. I shared the wiring, trained the image model, made the web page and wrote the report.
+The project was completed by a team of four. I shared the wiring, trained the image model, developed the web page and prepared the report.
 
-### 2. The basic idea
+## Approach
 
-Spoiling food releases gases, and mold later becomes visible. These are two different signs. A gas sensor can detect the first, and a camera can detect the second, so using both covers more cases than using only one.
+Spoiling food releases gases, and visible mold appears later. A gas sensor can detect the first sign, and a camera can detect the second. Either sign is enough to mark the bread as spoiled, because missing spoiled food is a more serious error than a false alarm.
 
-### 3. What we chose, and why
+## System design
 
-Each task was placed where it fits best.
+The system uses an ESP32-CAM, a small, low-cost board with Wi-Fi and a camera. The board reads an MQ-135 gas sensor about ten times a second. It is programmed to switch on a red light and a buzzer when gas is detected. This check does not depend on the laptop or the Wi-Fi connection.
 
-- **Gas check on the board:** It does not depend on the laptop or the Wi-Fi.
-- **Image model on a laptop:** The small board does not have enough memory to run it.
-- **Either sign means spoiled:** Missing spoiled food is worse than a false alarm.
+Every five seconds, the board also sends a photo to a laptop, where the model classifies it as fresh or moldy. A web page combines both results and displays the final decision.
 
-### 4. How it works
+## Model training
 
-The ESP32-CAM board checks the MQ-135 gas sensor and is programmed to switch on a red light and a buzzer when gas is detected. Every five seconds, it also sends a photo to the laptop, where the model labels it as fresh or moldy. A web page asks the board for both results every two seconds and shows the final decision.
+The image model is based on [MobileNetV2](https://arxiv.org/abs/1801.04381), and only a small new part was trained on photos of bread. The dataset has 297 fresh and 352 moldy photos, divided into 80% for training and 20% for validation. The highest validation accuracy was about 93%, read from the training graph. A later review found that some photos appear more than once in the dataset, so a result on it would be overestimated.
 
-### 5. How the model was trained
+## Fault analysis
 
-I used MobileNetV2, a model that already recognizes general shapes and textures, and trained only a small new part on bread photos. Training stopped after 12 rounds, when the result no longer improved.
+In one test, the model classified the bread as moldy, but the event log ended with “FRESH”. The board was resetting the final result whenever the gas reading was normal. The web page now makes the final decision from both signals, and the log in the later demonstration ends with “SPOILED”.
 
-- **About 93%** was the best accuracy on validation photos, read from the training graph.
-- **0.25, not 0.5** is the mold limit. It catches more mold but accepts more false alarms.
+## Results
 
-### 6. A problem we solved
+In the recorded demonstrations, the model classified the test slice as moldy and the web page displayed “SPOILED”. The gas sensor reported “FRESH” in the same recordings, so they show only the camera raising an alert.
 
-In one test, the model labeled the bread as moldy, but the event log still ended with “FRESH”. The board was resetting the final result whenever the gas sensor was normal. The web page now makes the final decision from both signals, and the log in the later demo ends with “SPOILED”.
+## Limitations and future work
 
-### 7. The result
+The light and the buzzer respond only to the gas sensor. The sensor gives a yes or no signal, so it cannot show how spoiled the bread is, and the image result depends on the lighting and the position of the camera.
 
-In the recorded demos, the model labeled the test slice as moldy and the web page showed “SPOILED”. The gas sensor reported “FRESH” in those clips. We did not measure how often the whole system is right.
+Future work would first test the gas alarm separately with a known gas source. The camera result would then be connected to the buzzer. The image classification work was developed further in [SmartQC](https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection).
 
-### 8. What can go wrong
+## Conclusion
 
-The device has four known weak points.
+The prototype shows camera-based detection of mold on low-cost hardware. It also shows that each part must be tested separately, because one working part can hide a fault in another.
 
-- **Gas alarm not proven:** The recorded demos show only the camera raising an alert.
-- **Mold without gas:** It appears on the web page, but the buzzer stays silent and the green light stays on.
-- **A slow buzzer:** The code waits about four seconds after the red light before the buzzer starts.
-- **Other smells:** They can cause a false alarm.
+The [project page](https://samaythakur.vercel.app/#bread-quality-indicator) gives the complete explanation, with pictures and references.
 
-### 9. What I would do next
+## Technical details
 
-I would first test the gas alarm on its own with a known gas source. I would then connect the camera result to the buzzer, and count the mistakes on a fixed set of fresh and spoiled samples. I developed the image side further in SmartQC.
-
-### 10. What I learned
-
-Each part of a system should be tested separately. If one part works, it can hide that another has not been proven.
-
-## The steps at a glance
-
-| Step | What happens |
-|---|---|
-| **1. Sense** | The MQ-135 checks for spoilage gases |
-| **2. Capture** | The ESP32-CAM takes a photo every 5 seconds |
-| **3. Classify** | A laptop labels it fresh or moldy |
-| **4. Decide** | The dashboard says spoiled if either signal does |
-| **5. Alert** | Gas triggers the red LED and buzzer. Both signals show on the dashboard |
-
-## More details
-
-Click a line to open it.
+Select a line to open it.
 
 <details>
 <summary><b>Step by step</b></summary>
@@ -103,7 +79,7 @@ Click a line to open it.
 | **6. Reply** | The laptop returns fresh or moldy, with a confidence |
 | **7. Dashboard** | The web page asks the board for both results every 2 seconds and shows live video |
 
-The mold limit is 0.25 instead of 0.5, so the system leans toward catching mold and accepts more false alarms.
+The mold limit is 0.25 instead of 0.5, which catches more mold but gives more false alarms.
 
 </details>
 
@@ -121,18 +97,18 @@ The mold limit is 0.25 instead of 0.5, so the system leans toward catching mold 
 
 The graph is in the report. Its steps suggest that this run used an earlier, smaller set of about 71 validation photos.
 
-In the dataset on GitHub, 23 of the 129 photos set aside for validation have a copy or near copy in the training set. A result on that set would look better than it should. The accuracy also uses a limit of 0.5, while the device uses 0.25.
+In the dataset on GitHub, 23 of the 129 photos set aside for validation have a copy or near copy in the training set. A result on that set would therefore be overestimated. The accuracy also uses a limit of 0.5, while the device uses 0.25.
 
 </details>
 
 <details>
-<summary><b>Limits</b></summary>
+<summary><b>Detailed limitations</b></summary>
 
-- The whole system was not measured, only shown in demos.
+- The accuracy of the complete system has not yet been measured.
 - The recorded demos do not show the gas sensor raising an alert.
-- The light and buzzer respond to the gas sensor only. Mold seen by the camera shows on the dashboard but doesn’t sound the buzzer.
-- While the board waits for the laptop’s answer, it can’t check the gas sensor.
-- The gas sensor gives a yes or no signal, so it can’t show how spoiled the bread is.
+- The light and buzzer respond to the gas sensor only. Mold seen by the camera shows on the dashboard but does not sound the buzzer.
+- While the board waits for the laptop’s answer, it cannot check the gas sensor.
+- The gas sensor gives a yes or no signal, so it cannot show how spoiled the bread is.
 - When gas is detected, the code pauses for about six seconds, so nothing else is checked in that time.
 - Image results depend on lighting and camera position.
 - The report describes an earlier version in some places, such as the pins and the gas readings. This page follows the code and the demo videos.
@@ -165,21 +141,21 @@ The pins above are from the code in this repository. The report lists different 
 </details>
 
 <details>
-<summary><b>Terms used</b></summary>
+<summary><b>Terms</b></summary>
 
-| Term | Plain meaning |
+| Term | Definition |
 |---|---|
-| **ESP32-CAM** | A small, low-cost board with Wi-Fi and a camera |
-| **MQ-135** | A gas sensor that reacts to gases such as ammonia |
-| **Flask** | A small Python tool for building web servers |
-| **HTTP POST** | A way for one device to send data to another over a network |
-| **Frozen layers** | Parts of a pretrained model that are left unchanged during training |
-| **Validation** | Checking a model during training on photos kept aside from training |
-| **GPIO** | General-purpose input/output: pins that read or switch things |
+| **ESP32-CAM** | The ESP32-CAM is a small, low-cost board with Wi-Fi and a camera. |
+| **MQ-135** | The MQ-135 is a gas sensor that reacts to gases such as ammonia. |
+| **Flask** | Flask is a small Python tool for building web servers. |
+| **HTTP POST** | HTTP POST is a way for one device to send data to another over a network. |
+| **Frozen layers** | Frozen layers are the parts of a pretrained model that stay unchanged during training. |
+| **Validation** | Validation checks a model during training on photos that were kept aside. |
+| **GPIO** | General-purpose input/output pins read signals or switch devices. |
 
 </details>
 
-## Run it yourself
+## How to run it
 
 You need the hardware above, the Arduino IDE with ESP32 board support, and Python 3. The laptop and the board must be on the same Wi-Fi.
 
@@ -190,7 +166,7 @@ You need the hardware above, the Arduino IDE with ESP32 board support, and Pytho
 5. In `ESP32_CAM_Code.ino`, enter your Wi-Fi details and that IP address, then upload it to the board.
 6. Open `Bread Web App Code.html` in a browser and enter the board's IP address.
 
-## What is in this repository
+## Repository contents
 
 | File or folder | What it is |
 |---|---|
